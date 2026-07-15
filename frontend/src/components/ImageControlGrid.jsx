@@ -131,7 +131,7 @@ const ImageControlGrid = ({
 
   // Real-time output size estimator
   useEffect(() => {
-    if (!originalDetails) {
+    if (!originalDetails || originalDetails.type === 'BATCH' || originalDetails.width === 0) {
       setEstimatedSizeStr('');
       return;
     }
